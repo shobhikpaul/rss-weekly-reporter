@@ -1,0 +1,97 @@
+# ============================================================
+#  RSS WEEKLY REPORTER — CONFIGURATION FILE
+#  Edit this file to change feeds, email settings, and more.
+#  No programming knowledge required!
+# ============================================================
+
+# -----------------------------------------------------------
+# RSS FEED SOURCES
+# Add or remove feeds under each category.
+# Format:  - name: "Display Name"
+#            url: "https://feed-url-here"
+# -----------------------------------------------------------
+feeds:
+  market_intelligence:
+    - name: "Reuters Business"
+      url: "https://feeds.reuters.com/reuters/businessNews"
+    - name: "Bloomberg Markets"
+      url: "https://feeds.bloomberg.com/markets/news.rss"
+    - name: "Financial Times"
+      url: "https://www.ft.com/rss/home/uk"
+    - name: "Wall Street Journal Markets"
+      url: "https://feeds.a.dj.com/rss/RSSMarketsMain.xml"
+
+  finance:
+    - name: "Yahoo Finance"
+      url: "https://finance.yahoo.com/news/rssindex"
+    - name: "CNBC Finance"
+      url: "https://www.cnbc.com/id/10001147/device/rss/rss.html"
+    - name: "MarketWatch"
+      url: "https://feeds.marketwatch.com/marketwatch/topstories/"
+    - name: "Seeking Alpha"
+      url: "https://seekingalpha.com/feed.xml"
+
+  regulatory:
+    - name: "SEC News"
+      url: "https://www.sec.gov/rss/news/press-releases.xml"
+    - name: "Federal Reserve"
+      url: "https://www.federalreserve.gov/feeds/press_all.xml"
+    - name: "CFTC News"
+      url: "https://www.cftc.gov/rss/pressreleases.xml"
+    - name: "ECB Press Releases"
+      url: "https://www.ecb.europa.eu/rss/press.html"
+
+  environmental_news:
+    - name: "Environmental Finance"
+      url: "https://www.environmental-finance.com/rss/"
+    - name: "Carbon Brief"
+      url: "https://www.carbonbrief.org/feed"
+    - name: "Climate Home News"
+      url: "https://www.climatechangenews.com/feed/"
+    - name: "GreenBiz"
+      url: "https://www.greenbiz.com/feeds/news"
+
+# -----------------------------------------------------------
+# REPORT SETTINGS
+# -----------------------------------------------------------
+report:
+  title: "Weekly Intelligence Briefing"
+  company_name: "Your Company Name"        # ← Change this
+  max_articles_per_category: 8             # Max articles shown per category
+  article_age_days: 7                      # Only include articles from last N days
+  output_dir: "output"                     # Where HTML reports are saved
+
+# -----------------------------------------------------------
+# EMAIL SETTINGS
+# Set use_email to false to skip sending and just save the HTML file.
+# -----------------------------------------------------------
+email:
+  use_email: false                         # ← Set to true to enable email
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  use_tls: true
+  sender_address: "you@gmail.com"          # ← Your sending email
+  recipients:                              # ← Who receives the report
+    - "colleague1@company.com"
+    - "colleague2@company.com"
+  subject: "Weekly Intelligence Briefing — {date}"
+
+# -----------------------------------------------------------
+# AI SUMMARY SETTINGS (uses Claude API)
+# -----------------------------------------------------------
+ai:
+  use_ai_summary: true                    # Set to false to skip AI summary
+  summary_length: "concise"              # Options: concise | detailed
+  focus_themes:                          # Key themes to highlight
+    - "market trends"
+    - "regulatory changes"
+    - "ESG and sustainability"
+    - "macroeconomic signals"
+
+# -----------------------------------------------------------
+# SCHEDULER (for automatic weekly delivery)
+# -----------------------------------------------------------
+scheduler:
+  enabled: false                          # Set to true to run on a schedule
+  day_of_week: "monday"                  # Day to send: monday–sunday
+  time: "07:00"                          # Time in 24h format (your local time)
